@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Frekans Anlam Sistemi Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Gecikmeli Frekans Analiz Sonuçları</h2>
+        <div id="data-container">Veriler yükleniyor...</div>
+    </div>
+
+    <script>
+        fetch('results.json')
+            .then(response => response.json())
+            .then(data => {
+                let html = '<table><tr><th>Nokta</th><th>Değer</th><th>Gecikme Farkı</th></tr>';
+                data.forEach(item => {
+                    html += `<tr><td>${item.point}</td><td>${item.value}</td><td>${item.diff}</td></tr>`;
+                });
+                html += '</table>';
+                document.getElementById('data-container').innerHTML = html;
+            });
+    </script>
+</body>
+</html>
